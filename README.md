@@ -2,6 +2,7 @@
 
 | Сервис | Адрес |
 | --- | --- |
+| Кофейня | http://localhost:3000 |
 | Сваггер | http://localhost:8080 |
 | Меню | http://localhost:8081 |
 | Заказы | http://localhost:8082 |

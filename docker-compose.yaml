@@ -123,6 +123,14 @@ services:
       kafka-init:
         condition: service_completed_successfully
 
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - menu
+      - orders
+
   swagger:
     image: swaggerapi/swagger-ui:v5.29.2
     environment:
