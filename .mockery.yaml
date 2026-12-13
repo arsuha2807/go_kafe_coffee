@@ -1,0 +1,20 @@
+template: testify
+dir: '{{.InterfaceDir}}/mocks'
+filename: mocks.go
+pkgname: mocks
+structname: '{{.InterfaceName}}'
+force-file-write: true
+formatter: goimports
+formatter-options:
+  goimports:
+    local-prefix: coffee
+packages:
+  coffee/internal/services/menuservice:
+    interfaces:
+      Storage:
+      Cache:
+  coffee/internal/services/orderservice:
+    interfaces:
+      Storage:
+      Menu:
+      Producer:

@@ -1,0 +1,15 @@
+menu:
+  http_addr: ":8081"
+  grpc_addr: ":9090"
+  database_url: postgres://menu_user:menu_pass@localhost:15432/menu_db?sslmode=disable
+  redis_addr: localhost:6379
+  kafka_addr: localhost:19092
+  kafka_topic: orders.created
+
+orders:
+  http_addr: ":8082"
+  grpc_addr: ":9091"
+  menu_grpc_addr: localhost:9090
+  database_url: postgres://orders_user:orders_pass@localhost:15432/orders_db?sslmode=disable
+  kafka_addr: localhost:19092
+  kafka_topic: orders.created

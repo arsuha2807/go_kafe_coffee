@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package menu.v1;
+
+option go_package = "coffee/internal/pb/menu_api;menu_api";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+service MenuService {
+  rpc GetMenuItems(GetMenuItemsRequest) returns (GetMenuItemsResponse);
+  rpc ListMenu(google.protobuf.Empty) returns (GetMenuItemsResponse) {
+    option (google.api.http) = {get: "/menu" response_body: "items"};
+  }
+  rpc CreateMenuItem(MenuInput) returns (MenuItem) {
+    option (google.api.http) = {post: "/menu/items" body: "*"};
+  }
+  rpc UpdateMenuItem(UpdateMenuItemRequest) returns (MenuItem) {
+    option (google.api.http) = {put: "/menu/items/{id}" body: "item"};
+  }
+  rpc GetStatistics(google.protobuf.Empty) returns (StatisticsResponse) {
+    option (google.api.http) = {get: "/menu/stats" response_body: "items"};
+  }
+}
+
+message GetMenuItemsRequest { repeated int64 item_ids = 1; }
+message GetMenuItemsResponse { repeated MenuItem items = 1; }
+message MenuItem {
+  int64 id = 1;
+  string name = 2;
+  int64 price_kopecks = 3;
+  bool available = 4;
+}
+
+message MenuInput {
+  string name = 1;
+  int64 price_kopecks = 2;
+  bool available = 3;
+}
+message UpdateMenuItemRequest {
+  int64 id = 1;
+  MenuInput item = 2;
+}
+message StatisticsResponse { repeated Statistic items = 1; }
+message Statistic {
+  int64 item_id = 1;
+  string name = 2;
+  int64 ordered_quantity = 3;
+}

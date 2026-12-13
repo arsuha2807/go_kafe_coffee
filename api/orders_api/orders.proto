@@ -1,0 +1,46 @@
+syntax = "proto3";
+package orders.v1;
+option go_package = "coffee/internal/pb/orders_api;orders_api";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+service OrdersService {
+  rpc CreateOrder(CreateOrderRequest) returns (Order) {
+    option (google.api.http) = {post: "/orders" body: "*"};
+  }
+  rpc ListOrders(google.protobuf.Empty) returns (ListOrdersResponse) {
+    option (google.api.http) = {get: "/orders" response_body: "orders"};
+  }
+  rpc GetOrder(GetOrderRequest) returns (Order) {
+    option (google.api.http) = {get: "/orders/{id}"};
+  }
+  rpc ChangeStatus(ChangeStatusRequest) returns (Order) {
+    option (google.api.http) = {patch: "/orders/{id}/status" body: "*"};
+  }
+}
+message OrderQuantity {
+  int64 item_id = 1;
+  int64 quantity = 2;
+}
+message CreateOrderRequest { repeated OrderQuantity items = 1; }
+message GetOrderRequest { int64 id = 1; }
+message ChangeStatusRequest {
+  int64 id = 1;
+  string status = 2;
+}
+message ListOrdersResponse { repeated Order orders = 1; }
+message Order {
+  int64 id = 1;
+  string status = 2;
+  int64 total_kopecks = 3;
+  google.protobuf.Timestamp created_at = 4;
+  repeated OrderItem items = 5;
+}
+message OrderItem {
+  int64 item_id = 1;
+  string name = 2;
+  int64 price_kopecks = 3;
+  int64 quantity = 4;
+}
