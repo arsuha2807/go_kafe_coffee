@@ -4,7 +4,6 @@ import (
 	"coffee/internal/models"
 	"context"
 	"encoding/json"
-	"time"
 )
 
 func (cache Redis) Set(ctx context.Context, items []models.MenuItem) error {
@@ -12,5 +11,5 @@ func (cache Redis) Set(ctx context.Context, items []models.MenuItem) error {
 	if err != nil {
 		return err
 	}
-	return cache.Client.Set(ctx, MenuKey, data, 30*time.Second).Err()
+	return cache.Client.Set(ctx, MenuKey, data, 0).Err()
 }
